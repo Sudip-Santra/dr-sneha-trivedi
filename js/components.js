@@ -1,26 +1,37 @@
 /* =====================================================================
    Shared site components: <site-header> and <site-footer>
    ---------------------------------------------------------------------
-   Usage on any page (paths relative to the site root):
+   Usage on any page (root-relative paths, e.g. about/index.html):
 
      <head>
-       <link rel="stylesheet" href="css/style.css">
-       <script src="js/components.js"></script>   <!-- NOT deferred -->
+       <link rel="stylesheet" href="/css/style.css">
+       <script src="/js/components.js"></script>  <!-- NOT deferred -->
      </head>
      <body data-page="home">                      <!-- "home" only on index.html -->
        <site-header></site-header>
        <main id="top"> ... </main>
        <site-footer></site-footer>
-       <script src="js/main.js" defer></script>
+       <script src="/js/main.js" defer></script>
      </body>
 
-   On index.html, section links are plain "#about"; on every other page
-   they become "index.html#about" so they jump back to the home page.
+   On index.html, section links are plain "#faq"; on every other page
+   they become "/#faq" so they jump back to the home page.
    Edit clinic details, nav items and legal links in the CONFIG below -
    every page picks up the change.
    ===================================================================== */
 (function () {
   document.documentElement.classList.add("js");
+
+  // Clean URLs: show "/about/" instead of "/about/index.html" (and "/"
+  // instead of "/index.html"). Netlify has no .htaccess, and a server-side
+  // 301 for this can loop, so the address bar is tidied here instead.
+  if (/\/index\.html$/.test(location.pathname)) {
+    history.replaceState(
+      null,
+      "",
+      location.pathname.replace(/index\.html$/, "") + location.search + location.hash,
+    );
+  }
 
   const CONFIG = {
     name: "Dr. Sneha Trivedi",
@@ -35,7 +46,7 @@
     areaShort: "Tilak Road, Pune 411002",
     address: "Hirabaug Business Center, 224, Tilak Road, Pune 411002",
     nav: [
-      ["About", "#about"],
+      ["About", "/about/"],
       ["Specialities", "#specialities"],
       ["Services", "#services"],
       ["Reviews", "#stories"],
@@ -83,11 +94,14 @@
     ],
   };
 
-  // "#about" on the home page, "index.html#about" everywhere else
+  // "#faq" on the home page, "/#faq" everywhere else
   const isHome = () => document.body && document.body.dataset.page === "home";
-  const href = (h) => (h.startsWith("#") && !isHome() ? "index.html" + h : h);
+  const href = (h) => (h.startsWith("#") && !isHome() ? "/" + h : h);
+  // marks the nav link for the current page ("/about/")
+  const cur = (h) =>
+    !h.startsWith("#") && location.pathname === h ? ' aria-current="page"' : "";
   const navLinks = () =>
-    CONFIG.nav.map(([t, h]) => `<a href="${href(h)}">${t}</a>`).join("");
+    CONFIG.nav.map(([t, h]) => `<a href="${href(h)}"${cur(h)}>${t}</a>`).join("");
 
   class SiteHeader extends HTMLElement {
     connectedCallback() {
@@ -111,7 +125,7 @@
 <header class="nav" id="nav">
   <div class="container">
     <nav class="nav-links" aria-label="Primary">${navLinks()}</nav>
-    <a href="${isHome() ? "#top" : "index.html"}" class="logo" aria-label="${C.name} ${C.tagline} - home"><img src="images/logo-mark.png" alt="" width="105" height="72"><span class="logo-text">${C.name}<small>${C.tagline}</small></span></a>
+    <a href="${isHome() ? "#top" : "/"}" class="logo" aria-label="${C.name} ${C.tagline} - home"><img src="/images/logo-mark.png" alt="" width="105" height="72"><span class="logo-text">${C.name}<small>${C.tagline}</small></span></a>
     <div class="nav-right">
       <a href="tel:${C.mobile.tel}" class="btn btn-line btn-sm">Call Clinic</a>
       <a href="${href("#contact")}" class="btn btn-dark btn-sm">Book Appointment</a>
@@ -122,11 +136,11 @@
 <div class="drawer-backdrop" data-close></div>
 <aside class="drawer" id="mobileMenu" aria-label="Menu" inert>
   <div class="drawer-head">
-    <a href="${isHome() ? "#top" : "index.html"}" class="logo drawer-logo" aria-label="${C.name} - home"><img src="images/logo-mark.png" alt="" width="105" height="72"><span class="logo-text">${C.name}<small>${C.tagline}</small></span></a>
+    <a href="${isHome() ? "#top" : "/"}" class="logo drawer-logo" aria-label="${C.name} - home"><img src="/images/logo-mark.png" alt="" width="105" height="72"><span class="logo-text">${C.name}<small>${C.tagline}</small></span></a>
     <button class="drawer-close" aria-label="Close menu" data-close><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
   </div>
   <nav class="drawer-links" aria-label="Mobile">
-    ${C.nav.map(([t, h], i) => `<a href="${href(h)}" style="--i:${i}"><span>${t}</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`).join("")}
+    ${C.nav.map(([t, h], i) => `<a href="${href(h)}"${cur(h)} style="--i:${i}"><span>${t}</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>`).join("")}
   </nav>
   <div class="drawer-foot">
     <ul class="drawer-info">
