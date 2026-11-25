@@ -934,15 +934,15 @@ h4,
 }
 .testi-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   gap: 20px;
-  align-items: start;
+  align-items: stretch;
 }
 .testi-feature {
   position: relative;
 }
 .testi-feature .ph {
-  aspect-ratio: 7/5;
+  aspect-ratio: 8/5;
   background: var(--blue-100);
 }
 .quote {
@@ -1016,6 +1016,11 @@ h4,
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+/* side cards share the feature image's height */
+.testi-list .quote {
+  flex: 1;
+  justify-content: space-between;
 }
 .testi-more {
   display: grid;

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Dr. Sneha Trivedi - page scripts
+   Dr. Amol D. Dumne - page scripts
    Shared behaviour (scroll reveal) + the appointment form widgets.
    Header/footer behaviour lives in js/components.js.
    ===================================================================== */
@@ -300,7 +300,7 @@ document.querySelectorAll(".faq-list details").forEach((d) => {
     });
     if (!ok) return;
     const msg = [
-      "Hello, I'd like to request an appointment with Dr. Sneha Trivedi.",
+      "Hello, I'd like to request an appointment with Dr. Amol D. Dumne.",
       `Name: ${f.fullname.value.trim()}`,
       `Phone: ${f.phone.value.trim()}`,
       `Reason: ${f.reason.value === "Other" && f.other.value.trim() ? "Other - " + f.other.value.trim() : f.reason.value}`,
@@ -311,7 +311,7 @@ document.querySelectorAll(".faq-list details").forEach((d) => {
       .filter(Boolean)
       .join("\n");
     window.open(
-      "https://wa.me/919588694466?text=" + encodeURIComponent(msg),
+      "https://wa.me/918788470962?text=" + encodeURIComponent(msg),
       "_blank",
       "noopener",
     );
