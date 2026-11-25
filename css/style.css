@@ -2412,3 +2412,9 @@ summary { -webkit-user-select: none; user-select: none; }
 .spec:hover .spec-img img {
   transform: scale(1.05);
 }
+
+/* About buttons on phones: side by side; if they wrap, each fills the row */
+@media (max-width: 640px) {
+  .about-copy .btns { gap: 8px; }
+  .about-copy .btns .btn { flex: 1 1 auto; padding: 0 14px; font-size: 13.5px; }
+}
